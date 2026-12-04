@@ -1,21 +1,22 @@
-# Pardonned 
+# Pardonned
 
 A website that gives you an easy way to search pardons granted by US Presidents since William Jefferson Clinton took office.
 
 ## Local Environment
 
-Edit your .env file and add this.. or whatever you want to call the file. 
+Edit your .env file and add this.. or whatever you want to call the file.
 
 ```env
 # Required for build and scrape
 PARDONNED_DB="./data/pardonned.db"
 ```
 
-Run the scraper first. 
+Run the scraper first.
 Database is SQLite at `data/pardonned.db` — created at runtime by scraper.
+
 ```bash
-pnpm scrape 
-pnpm dev 
+pnpm scrape
+pnpm dev
 ```
 
 ## Commands

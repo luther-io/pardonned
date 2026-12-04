@@ -13,9 +13,7 @@ export const GET: APIRoute = async () => {
   // Earlier admins live in /search.
   const currentAdmin = getCurrentAdministration(allGrants);
   const currentGrants = currentAdmin
-    ? allGrants.filter(
-        (e) => e.data.administration_slug === currentAdmin.slug,
-      )
+    ? allGrants.filter((e) => e.data.administration_slug === currentAdmin.slug)
     : [];
 
   const adminLabel = currentAdmin?.displayName ?? "the current administration";

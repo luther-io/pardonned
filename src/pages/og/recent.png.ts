@@ -20,10 +20,7 @@ export const GET: APIRoute = async () => {
     title: "Recent clemency.",
     subtitle: adminLabel,
     stat: `${currentGrants.length}`,
-    statLabel:
-      currentGrants.length === 1
-        ? "Grant in this term"
-        : "Grants in this term",
+    statLabel: currentGrants.length === 1 ? "Grant in this term" : "Grants in this term",
     accent: false,
   });
 
