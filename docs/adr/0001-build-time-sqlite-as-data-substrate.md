@@ -21,7 +21,7 @@ Each successful deploy is also a published snapshot of the underlying data: anyo
 - **Pro:** the DB-as-download is a transparency feature aligned with the editorial stance — "don't trust us, look at the raw data."
 - **Pro:** "data history" is implicitly addressed by CI artifacts and the publicly-downloadable DB on each deploy. Anyone who cares about diffs between two points in time can grab two DBs and run their own comparison.
 - **Con:** CI is DOJ-dependent and slow (5–10 min). If DOJ throttles or 5xxs the scrape, the deploy fails. Mitigation: cache the most recent successful DB as a CI artifact and fall back to it on scrape failure.
-- **Con:** new-contributor onramp requires either running the scraper or fetching a DB. Documented in `CLAUDE.md` "Database" section.
+- **Con:** new-contributor onramp requires either running the scraper or fetching a DB. Documented in `AGENTS.md` "Database" section.
 
 ## Alternatives considered
 

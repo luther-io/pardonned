@@ -10,7 +10,7 @@ Static Astro site — there is no server runtime. Verify against the built `dist
 ## Build & serve
 
 ```bash
-pnpm build                                  # needs data/pardonned.db (see CLAUDE.md)
+pnpm build                                  # needs data/pardonned.db (see AGENTS.md)
 cd dist && python3 -m http.server 8123 --bind 127.0.0.1   # run in background
 ```
 
