@@ -19,9 +19,6 @@ on:
           - obama
           - bush-jr
 
-  push:
-    branches: [main]
-
 concurrency:
   group: deploy
   cancel-in-progress: false
