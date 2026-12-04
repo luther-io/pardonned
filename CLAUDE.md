@@ -29,7 +29,7 @@ Single-context: `CONTEXT.md` (domain vocabulary) and `docs/adr/` (ADRs 0001–00
 - **Tooling:** GitButler (`but` CLI). Bare git also works.
 - **Commit messages:** conventional-commits style — `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`. Lower-case, imperative mood.
 - **Branching:** trunk on `main`. Feature work happens in `.worktrees/<branch-name>/` (see `## Gotchas` note), merged via GitHub PR.
-- **CI:** `.github/workflows/ci.yml` runs lint + format check + tests on PRs and pushes to `main`. `.github/workflows/build-and-deploy.yml` runs scrape + build + deploy on push to `main`.
+- **CI:** `.github/workflows/ci.yml` runs lint + format check + tests on PRs and pushes to `main`. `.github/workflows/build-and-deploy.yml` runs scrape + build + deploy on a daily schedule (06:00 UTC) and manual dispatch.
 
 ## Commands
 
@@ -57,7 +57,7 @@ DOJ warrants  →  src/scraper/scrape.ts  →  data/pardonned.db  (SQLite + Driz
                                                   ↓
                                                dist/
                                                   ↓
-                       GitHub Actions → Cloudflare Pages (on push to main)
+                       GitHub Actions → Cloudflare Pages (daily cron + manual dispatch)
 ```
 
 The loader joins `pardons` against `administrations` and exposes `administration_slug`, `president_name`, and `term_number` on every entry — consumers never hit the DB directly during build.
@@ -102,7 +102,7 @@ pnpm scrape              # Repopulate from DOJ sources (slow, 5-10 min)
 
 ## Deploy
 
-Pushing to `main` triggers `.github/workflows/build-and-deploy.yml`: runs the scraper, builds the site, uploads `dist/` to Cloudflare Pages via wrangler. Required GitHub Actions secrets:
+`.github/workflows/build-and-deploy.yml` runs on a daily schedule (06:00 UTC) and via manual workflow dispatch: runs the scraper, builds the site, uploads `dist/` to Cloudflare Pages via wrangler. Required GitHub Actions secrets:
 
 - `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 - `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST` (baked into HTML at build time, so they must be set as secrets not runtime env)
