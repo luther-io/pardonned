@@ -229,9 +229,7 @@ function isFourColumnTable($: cheerio.CheerioAPI, table: CheerioTable): boolean 
   const thCells = headerRow.find("th");
   if (thCells.length < 4) return false;
 
-  const headers = thCells
-    .map((_i, th) => $(th).text().trim().toUpperCase())
-    .get();
+  const headers = thCells.map((_i, th) => $(th).text().trim().toUpperCase()).get();
 
   return (
     headers.length >= 4 &&
@@ -399,5 +397,3 @@ function extractDistrict(offenseText: string): {
 
   return { offense: offenseText, district: null };
 }
-
-

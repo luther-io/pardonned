@@ -11,9 +11,7 @@ const MODERN_ERA_START = "1993-01-01";
 
 export const GET: APIRoute = async () => {
   const allGrants = await getCollection("pardonDetails");
-  const modernEraGrants = allGrants.filter(
-    (e) => e.data.term_start_date >= MODERN_ERA_START,
-  );
+  const modernEraGrants = allGrants.filter((e) => e.data.term_start_date >= MODERN_ERA_START);
   const stats = computeStats(modernEraGrants);
   const adminIndex = getAdministrationIndex(modernEraGrants);
 

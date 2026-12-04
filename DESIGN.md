@@ -528,7 +528,7 @@ These rules govern how data from the `pardonned` schema renders in the UI.
    with a brief message and suggestion to adjust filters. No illustrations or icons.
 
 10. **Number formatting.** Restitution values ≥ $1M display as `$XX.XM`. Values ≥ $1K
-display as `$XXXK`. Below that, use `toLocaleString()`. Sentence months convert
+    display as `$XXXK`. Below that, use `toLocaleString()`. Sentence months convert
     to years only when ≥ 12 (show "X years"); below 12, show "X months".
 
 ---

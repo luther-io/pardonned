@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  HEADLINE_ACTION_THRESHOLD,
-  findHeadlineAction,
-} from "../pardon-stats";
+import { HEADLINE_ACTION_THRESHOLD, findHeadlineAction } from "../pardon-stats";
 import type { PardonDetail } from "../../loaders/pardon-details";
 
 function makeEntry(overrides: Partial<PardonDetail> = {}) {
